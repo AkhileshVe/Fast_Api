@@ -31,11 +31,11 @@ def employee_create(emp_data : Employee_Create, db:Session=Depends(get_db)):
     db.refresh(emp_rec)
     return emp_rec
 
-# @app.get("/emp_single_rec/{emp_id}")
-# def employee_single_rec(emp_id:int, db:Session=Depends(get_db)):
-#     emp_rc = db.query(Employee).filter(Employee.emp_id == emp_id).first()
-#     if emp_rc is None:
-#         raise HTTPException(status_code=404, detail="Employee Not Found")
+@app.get("/emp_single_rec/{emp_id}")
+def employee_single_rec(emp_id:int, db:Session=Depends(get_db)):
+    emp_rc = db.query(Employee).filter(Employee.emp_id == emp_id).first()
+    if emp_rc is None:
+        raise HTTPException(status_code=404, detail="Employee Not Found")
 
 @app.put("/emp_update/{emp_id}",response_model=Employee_Show)
 def employee_single_rec(emp_id:int,emp_upd:Employee_Create, db:Session=Depends(get_db)):
@@ -49,8 +49,6 @@ def employee_single_rec(emp_id:int,emp_upd:Employee_Create, db:Session=Depends(g
     db.commit()
     db.refresh(emp_rc)
     return emp_rc
-
-
 
 @app.delete("/emp_delete/{emp_id}")
 def employee_delete(emp_id:int, db:Session=Depends(get_db)):
